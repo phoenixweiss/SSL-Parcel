@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="public/android-chrome-192x192.png" width="96" height="96" alt="SSL Parcel" />
+  <img src="public/android-chrome-192x192.png" width="160" height="160" alt="SSL Parcel" />
 </p>
 
 # SSL Parcel
+
+**English** · [Русский](README.ru.md)
 
 Prepare a complete set of certificate and private key files for your server, directly in your browser.
 
