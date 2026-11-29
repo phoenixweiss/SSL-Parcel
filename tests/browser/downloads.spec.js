@@ -1,3 +1,4 @@
+import { fillComponent, selectComponent } from './helpers/components.js'
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import JSZip from 'jszip'
@@ -29,17 +30,17 @@ function pemCertificate(name) {
 async function fillCertificateForm(page, { intermediates, root, csr }) {
   await page.goto('./?lng=en#/')
   await page.locator('#domain_name').fill(domainName)
-  await page.locator('#cert_domain').fill(domainCertificate)
-  await page.locator('#cert_inter').fill(intermediates)
+  await fillComponent(page, 'cert_domain', domainCertificate)
+  await fillComponent(page, 'cert_inter', intermediates)
 
   if (root) {
-    await page.locator('#cert_root').fill(root)
+    await fillComponent(page, 'cert_root', root)
   }
 
-  await page.locator('#private_key').fill(privateKey)
+  await fillComponent(page, 'private_key', privateKey)
 
   if (csr) {
-    await page.locator('#csr_code').fill(csr)
+    await fillComponent(page, 'csr_code', csr)
   }
 }
 
@@ -63,17 +64,22 @@ test.beforeEach(async ({ page }) => {
 
 async function downloadZip(page) {
   const downloadPromise = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Download full SSL chain' }).click()
+  await page.getByRole('button', { name: 'Download ZIP' }).click()
   const download = await downloadPromise
   const downloadPath = await download.path()
 
   expect(download.suggestedFilename()).toBe('example_test_ssl_chain.zip')
   expect(await page.evaluate(() => window.downloadBlobs.at(-1).type)).toBe('application/zip')
 
-  return JSZip.loadAsync(await readFile(downloadPath))
+  const archive = await JSZip.loadAsync(await readFile(downloadPath))
+  expect((await page.locator('.file_list code').allTextContents()).sort()).toEqual(
+    Object.keys(archive.files).sort()
+  )
+  return archive
 }
 
 async function expectItemDownload(page, { id, buttonName, filename, content }) {
+  await selectComponent(page, id)
   const item = page.locator('.cert_item').filter({ has: page.locator(`#${id}`) })
   const downloadPromise = page.waitForEvent('download')
 
@@ -120,17 +126,20 @@ for (const failure of ['zip', 'archive download', 'individual download']) {
         }
       }
     }, failure)
+    if (failure === 'individual download') await selectComponent(page, 'private_key')
     const target =
       failure === 'individual download'
         ? page.locator('.cert_item').filter({ has: page.locator('#private_key') })
         : page.locator('.chain_download')
-    const button = target.getByRole('button')
+    const button = target.getByRole('button', {
+      name: failure === 'individual download' ? 'Download KEY' : /^Download ZIP|^Скачать ZIP/
+    })
     await button.click()
     await expect(target.getByRole('alert')).toContainText('Could not prepare the download')
     if (failure === 'zip') {
-      await page.locator('summary').click()
+      await page.locator('.dropdown > summary').click()
       await page.getByRole('link', { name: 'RU', exact: true }).click()
-      await page.locator('summary').click()
+      await expect(page.locator('.dropdown')).not.toHaveAttribute('open', '')
       await expect(target.getByRole('alert')).toContainText('Не удалось подготовить скачивание')
     }
     await expect(button).toBeEnabled()
@@ -155,31 +164,31 @@ test('preserves individual component downloads and filenames', async ({ page }) 
   const downloads = [
     {
       id: 'cert_domain',
-      buttonName: 'Download in crt format',
+      buttonName: 'Download CRT',
       filename: 'example.test.domain.crt',
       content: domainCertificate
     },
     {
       id: 'cert_inter',
-      buttonName: 'Download in crt format',
+      buttonName: 'Download CRT',
       filename: 'example.test.intermediate.crt',
       content: firstIntermediateCertificate
     },
     {
       id: 'cert_root',
-      buttonName: 'Download in crt format',
+      buttonName: 'Download CRT',
       filename: 'example.test.root.crt',
       content: rootCertificate
     },
     {
       id: 'private_key',
-      buttonName: 'Download in key format',
+      buttonName: 'Download KEY',
       filename: 'example.test.private.key',
       content: privateKey
     },
     {
       id: 'csr_code',
-      buttonName: 'Download in csr format',
+      buttonName: 'Download CSR',
       filename: 'example.test.request.csr',
       content: certificateRequest
     }
@@ -209,7 +218,7 @@ test('preserves the existing single-intermediate and root download formats', asy
   )
   expect(await separateFilesZip.file('example.test.root.crt').async('string')).toBe(rootCertificate)
 
-  await page.getByRole('checkbox').check()
+  await page.getByRole('radio', { name: 'Combined fullchain', exact: true }).check()
   const mergedFilesZip = await downloadZip(page)
 
   expect(Object.keys(mergedFilesZip.files).sort()).toEqual([
@@ -229,7 +238,7 @@ test('builds a fullchain with multiple intermediates and no root certificate', a
   })
   await expect(page.locator('#cert_inter')).toHaveAttribute('aria-invalid', 'true')
 
-  await page.locator('#cert_inter').fill(intermediates)
+  await fillComponent(page, 'cert_inter', intermediates)
 
   const separateFilesZip = await downloadZip(page)
   expect(await separateFilesZip.file('example.test.intermediate.crt').async('string')).toBe(
@@ -237,9 +246,9 @@ test('builds a fullchain with multiple intermediates and no root certificate', a
   )
   expect(separateFilesZip.file('example.test.root.crt')).toBeNull()
 
-  await page.getByRole('checkbox').check()
+  await page.getByRole('radio', { name: 'Combined fullchain', exact: true }).check()
 
-  await expect(page.getByRole('button', { name: 'Download full SSL chain' })).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Download ZIP' })).toBeEnabled()
 
   const zip = await downloadZip(page)
 
@@ -262,8 +271,8 @@ for (const label of ['PRIVATE KEY', 'ENCRYPTED PRIVATE KEY', 'EC PRIVATE KEY']) 
       csr: certificateRequest.replaceAll('CERTIFICATE REQUEST', 'NEW CERTIFICATE REQUEST') + '\n'
     })
     // Textareas normalize pasted CRLF to LF; compare downloads with the actual form value.
-    await page.locator('#cert_domain').fill(domainCertificate.replaceAll('\n', '\r\n') + '\r\n')
-    await page.locator('#private_key').fill(privateKey.replaceAll('RSA PRIVATE KEY', label) + '\n')
+    await fillComponent(page, 'cert_domain', domainCertificate.replaceAll('\n', '\r\n') + '\r\n')
+    await fillComponent(page, 'private_key', privateKey.replaceAll('RSA PRIVATE KEY', label) + '\n')
     const key = await page.locator('#private_key').inputValue()
     const csr = await page.locator('#csr_code').inputValue()
     const leaf = await page.locator('#cert_domain').inputValue()
@@ -271,19 +280,19 @@ for (const label of ['PRIVATE KEY', 'ENCRYPTED PRIVATE KEY', 'EC PRIVATE KEY']) 
     await expect(page.locator('#private_key')).toHaveAttribute('aria-invalid', 'false')
     await expectItemDownload(page, {
       id: 'private_key',
-      buttonName: 'Download in key format',
+      buttonName: 'Download KEY',
       filename: 'example.test.private.key',
       content: key
     })
     await expectItemDownload(page, {
       id: 'csr_code',
-      buttonName: 'Download in csr format',
+      buttonName: 'Download CSR',
       filename: 'example.test.request.csr',
       content: csr
     })
     await expectItemDownload(page, {
       id: 'cert_domain',
-      buttonName: 'Download in crt format',
+      buttonName: 'Download CRT',
       filename: 'example.test.domain.crt',
       content: leaf
     })
@@ -292,15 +301,15 @@ for (const label of ['PRIVATE KEY', 'ENCRYPTED PRIVATE KEY', 'EC PRIVATE KEY']) 
     expect(await separate.file('example.test.private.key').async('string')).toBe(key)
     expect(await separate.file('example.test.request.csr').async('string')).toBe(csr)
     expect(await separate.file('example.test.intermediate.crt').async('string')).toBe(intermediates)
-    await page.getByRole('checkbox').check()
+    await page.getByRole('radio', { name: 'Combined fullchain', exact: true }).check()
     const merged = await downloadZip(page)
     expect(await merged.file('example.test.fullchain.crt').async('string')).toBe(
       `${leaf.trim()}\n${intermediates.trim()}\n${rootCertificate}\n`
     )
     expect(await merged.file('example.test.private.key').async('string')).toBe(key)
     expect(await merged.file('example.test.request.csr').async('string')).toBe(csr)
-    await page.locator('#private_key').fill(key.replace(`END ${label}`, 'END RSA PRIVATE KEY'))
+    await fillComponent(page, 'private_key', key.replace(`END ${label}`, 'END RSA PRIVATE KEY'))
     await expect(page.locator('#private_key')).toHaveAttribute('aria-invalid', 'true')
-    await expect(page.getByRole('button', { name: 'Download full SSL chain' })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'Download ZIP' })).toBeDisabled()
   })
 }

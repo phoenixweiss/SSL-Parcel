@@ -1,0 +1,582 @@
+.markdown_page .sslfig {
+  margin: 32px 0 36px;
+  max-width: 100%;
+  color: var(--parcel-ink);
+  font:
+    16px/24px -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  --fig-paper: #fff3df;
+  --fig-paper-line: #c8bca6;
+  --fig-slate: #5b6684;
+  --fig-gold: #dfb454;
+}
+.markdown_page .sslfig * {
+  box-sizing: border-box;
+}
+.markdown_page .sslfig p,
+.markdown_page .sslfig h3,
+.markdown_page .sslfig h4 {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.markdown_page .sslfig strong {
+  font-weight: 650;
+}
+.markdown_page .sslfig figcaption {
+  font:
+    14px/22px -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: var(--parcel-muted);
+  margin-top: 16px;
+}
+.markdown_page .sslfig .fig-window {
+  background: var(--parcel-surface);
+  border: 1px solid var(--parcel-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.markdown_page .sslfig .windowbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--parcel-soft);
+  border-bottom: 1px solid var(--parcel-line);
+  font-size: 14px;
+  line-height: 22px;
+}
+.markdown_page .sslfig .windowbar .place {
+  color: var(--parcel-muted);
+}
+.markdown_page .sslfig .process {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+  gap: 4px;
+  align-items: center;
+  padding: 24px 16px 20px;
+}
+.markdown_page .sslfig .stage {
+  text-align: center;
+  min-width: 0;
+}
+.markdown_page .sslfig .stage-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 650;
+  margin-top: 8px;
+}
+.markdown_page .sslfig .stage-art {
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.markdown_page .sslfig .text-paper {
+  width: 148px;
+  min-height: 142px;
+  text-align: left;
+  background: linear-gradient(130deg, #fffaf0, #f0e1c9);
+  border: 1px solid var(--fig-paper-line);
+  border-radius: 7px;
+  padding: 14px 12px;
+  box-shadow: 3px 4px 0 #5b668411;
+  color: #405275;
+  transform: rotate(-3deg);
+}
+.markdown_page .sslfig .text-paper .tag {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.markdown_page .sslfig .text-paper .markers {
+  font:
+    14px/22px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.markdown_page .sslfig .text-line {
+  height: 4px;
+  background: #8290aa;
+  border-radius: 2px;
+  margin: 6px 0;
+  opacity: 0.65;
+}
+.markdown_page .sslfig .text-line:nth-of-type(2) {
+  width: 75%;
+}
+.markdown_page .sslfig .file-stack {
+  display: grid;
+  gap: 8px;
+  width: 164px;
+}
+.markdown_page .sslfig .output-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--parcel-control);
+  border-radius: 7px;
+  background: var(--parcel-soft);
+  font:
+    14px/22px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  text-align: left;
+  color: var(--parcel-ink);
+}
+.markdown_page .sslfig .output-file svg {
+  width: 19px;
+  height: 24px;
+  flex: none;
+  color: var(--parcel-muted);
+}
+.markdown_page .sslfig .parcel-art {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  max-width: none;
+  display: block;
+}
+.markdown_page .sslfig .arrow {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--parcel-muted);
+}
+.markdown_page .sslfig .arrow svg {
+  width: 26px;
+  height: 26px;
+}
+.markdown_page .sslfig .stepnote {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--parcel-muted);
+  margin-top: 4px;
+}
+.markdown_page .sslfig .process-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--parcel-line);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--parcel-muted);
+  text-align: center;
+}
+.markdown_page .sslfig .chain-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.12fr) 40px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+}
+.markdown_page .sslfig .scope {
+  padding: 16px;
+  background: var(--parcel-surface);
+  border: 1px solid var(--parcel-control);
+  border-radius: 10px;
+  min-width: 0;
+}
+.markdown_page .sslfig .scope.root-scope {
+  border-style: dashed;
+  background: var(--parcel-soft);
+}
+.markdown_page .sslfig .scope-label {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 650;
+  margin-bottom: 16px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+.markdown_page .sslfig .server-certs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+}
+.markdown_page .sslfig .server-certs > .arrow {
+  height: 56px;
+}
+.markdown_page .sslfig .cert-node {
+  min-width: 0;
+}
+.markdown_page .sslfig .cert-icon {
+  width: 48px;
+  height: 56px;
+  color: #697a9b;
+  display: block;
+  margin-bottom: 12px;
+}
+.markdown_page .sslfig .cert-name {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 650;
+  overflow-wrap: normal;
+}
+.markdown_page .sslfig .cert-detail {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--parcel-muted);
+  margin-top: 6px;
+}
+.markdown_page .sslfig .cert-icon .seal {
+  fill: #e3b34c;
+  stroke: #a97829;
+}
+.markdown_page .sslfig .bridge {
+  height: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 95px;
+}
+.markdown_page .sslfig .chain-caption {
+  padding-left: 0;
+  margin-top: 14px;
+}
+.markdown_page .sslfig .chain-caption p {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--parcel-muted);
+  margin-bottom: 8px;
+}
+.markdown_page .sslfig .root-scope .cert-icon {
+  color: #697a9b;
+}
+@media (max-width: 600px) {
+  .markdown_page .sslfig {
+    margin: 24px 0 28px;
+  }
+  .markdown_page .sslfig .windowbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px;
+  }
+  .markdown_page .sslfig .process {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 16px;
+  }
+  .markdown_page .sslfig .stage {
+    display: grid;
+    grid-template-columns: 144px minmax(0, 1fr);
+    text-align: left;
+    align-items: center;
+    column-gap: 12px;
+  }
+  .markdown_page .sslfig .stage-art {
+    height: 140px;
+  }
+  .markdown_page .sslfig .stage-title {
+    margin: 0;
+    font-size: 16px;
+  }
+  .markdown_page .sslfig .stage-copy .stepnote {
+    margin-top: 4px;
+  }
+  .markdown_page .sslfig .text-paper {
+    width: 126px;
+    min-height: 120px;
+    padding: 10px;
+  }
+  .markdown_page .sslfig .text-paper .tag {
+    margin-bottom: 10px;
+  }
+  .markdown_page .sslfig .text-paper .markers {
+    font-size: 14px;
+  }
+  .markdown_page .sslfig .file-stack {
+    width: 144px;
+    gap: 6px;
+  }
+  .markdown_page .sslfig .output-file {
+    font-size: 14px;
+    padding: 7px 6px;
+    gap: 6px;
+  }
+  .markdown_page .sslfig .output-file svg {
+    width: 15px;
+    height: 20px;
+  }
+  .markdown_page .sslfig .parcel-art {
+    width: 190px;
+    height: 190px;
+  }
+  .markdown_page .sslfig .arrow {
+    height: 28px;
+    justify-content: flex-start;
+    padding-left: 60px;
+  }
+  .markdown_page .sslfig .arrow svg {
+    transform: rotate(90deg);
+  }
+  .markdown_page .sslfig .process-footer {
+    padding: 12px;
+    font-size: 14px;
+    text-align: left;
+  }
+  .markdown_page .sslfig .chain-grid {
+    grid-template-columns: 1fr;
+  }
+  .markdown_page .sslfig .server-certs {
+    grid-template-columns: 1fr;
+  }
+  .markdown_page .sslfig .scope {
+    padding: 16px;
+  }
+  .markdown_page .sslfig .scope-label {
+    min-height: 0;
+    margin-bottom: 16px;
+  }
+  .markdown_page .sslfig .cert-node {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+  .markdown_page .sslfig .cert-icon {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .markdown_page .sslfig .cert-name {
+    font-size: 17px;
+    line-height: 25px;
+  }
+  .markdown_page .sslfig .cert-detail {
+    font-size: 14px;
+  }
+  .markdown_page .sslfig .server-certs > .arrow {
+    height: 28px;
+    padding-left: 11px;
+    margin: 8px 0;
+  }
+  .markdown_page .sslfig .bridge {
+    height: 44px;
+    padding: 0 0 0 30px;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .markdown_page .sslfig .bridge svg {
+    transform: rotate(90deg);
+  }
+  .markdown_page .sslfig .chain-caption p {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+@media (max-width: 359px) {
+  .markdown_page .sslfig .stage {
+    grid-template-columns: 126px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .markdown_page .sslfig .file-stack {
+    width: 126px;
+  }
+  .markdown_page .sslfig .output-file {
+    font-size: 14px;
+    padding: 7px 4px;
+    gap: 4px;
+  }
+  .markdown_page .sslfig .stage-art {
+    height: 136px;
+  }
+}
+
+.markdown_page .sslfig .file-stack {
+  width: 190px;
+}
+.markdown_page .sslfig .output-file {
+  padding: 9px 8px;
+  gap: 6px;
+}
+.markdown_page .sslfig .mode-example {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--parcel-muted);
+  margin-bottom: 12px;
+}
+.markdown_page .sslfig .archive-name {
+  font:
+    14px/22px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: var(--parcel-ink);
+  overflow-wrap: anywhere;
+}
+.markdown_page .sslfig .compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.markdown_page .sslfig .zip-mode {
+  background: var(--parcel-surface);
+  border: 1px solid var(--parcel-control);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+}
+.markdown_page .sslfig .mode-title {
+  padding: 16px;
+  border-bottom: 1px solid var(--parcel-line);
+  background: var(--parcel-soft);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 650;
+}
+.markdown_page .sslfig .zip-files {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.markdown_page .sslfig .named-file {
+  border: 1px solid var(--parcel-line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--parcel-surface);
+  min-width: 0;
+}
+.markdown_page .sslfig .filename {
+  display: block;
+  font:
+    14px/22px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  color: var(--parcel-ink);
+}
+.markdown_page .sslfig .file-role {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--parcel-muted);
+  margin-top: 4px;
+}
+.markdown_page .sslfig .combined-file {
+  border-color: #b49043;
+  background: var(--parcel-soft);
+}
+.markdown_page .sslfig .combined-stack {
+  margin-top: 12px;
+  border-left: 2px solid #c49c43;
+  padding-left: 10px;
+}
+.markdown_page .sslfig .combined-piece {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--parcel-ink);
+}
+.markdown_page .sslfig .join {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--parcel-muted);
+  padding: 2px 0;
+}
+@media (max-width: 600px) {
+  .markdown_page .sslfig .windowbar {
+    flex-direction: row;
+    gap: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .markdown_page .sslfig .process {
+    padding: 12px;
+    gap: 0;
+  }
+  .markdown_page .sslfig .stage {
+    grid-template-columns: 146px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .markdown_page .sslfig .stage-art {
+    height: 92px;
+  }
+  .markdown_page .sslfig .text-paper {
+    width: 116px;
+    min-height: 0;
+    height: 86px;
+    padding: 6px 10px;
+  }
+  .markdown_page .sslfig .text-paper .tag {
+    margin-bottom: 2px;
+    font-size: 14px;
+    line-height: 16px;
+  }
+  .markdown_page .sslfig .text-paper .markers {
+    font-size: 14px;
+    line-height: 16px;
+  }
+  .markdown_page .sslfig .text-line {
+    height: 3px;
+    margin: 3px 0;
+  }
+  .markdown_page .sslfig .text-line:nth-last-child(2) {
+    display: none;
+  }
+  .markdown_page .sslfig .file-stack {
+    width: 146px;
+    gap: 4px;
+  }
+  .markdown_page .sslfig .output-file {
+    padding: 3px 4px;
+    gap: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .markdown_page .sslfig .output-file svg {
+    display: none;
+  }
+  .markdown_page .sslfig .arrow {
+    height: 18px;
+    padding-left: 58px;
+  }
+  .markdown_page .sslfig .parcel-art {
+    width: 148px;
+    height: 148px;
+  }
+  .markdown_page .sslfig .process-footer {
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .markdown_page .sslfig .compare-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .markdown_page .sslfig .mode-title {
+    font-size: 18px;
+    padding: 14px 16px;
+  }
+  .markdown_page .sslfig .zip-files {
+    padding: 16px;
+  }
+}
+@media (max-width: 359px) {
+  .markdown_page .sslfig .stage {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .markdown_page .sslfig .file-stack {
+    width: 140px;
+  }
+  .markdown_page .sslfig .output-file {
+    padding: 4px 1px;
+    gap: 0;
+    font-size: 14px;
+  }
+  .markdown_page .sslfig .windowbar {
+    font-size: 14px;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+}

@@ -1,6 +1,6 @@
 # SSL certificates in plain language
 
-This page explains what the files in SSL Chain Merger mean. You do not need to understand cryptography to use the app, but knowing the role of each part helps you avoid common mistakes.
+This page explains what the files in SSL Parcel mean. You do not need to understand cryptography to use the app, but knowing the role of each part helps you avoid common mistakes.
 
 ## What an SSL certificate does
 
@@ -30,7 +30,7 @@ The private key is the secret half of the key pair. The public half is included 
 
 The server uses the private key to prove that it has the secret key matching the certificate. **Never publish, email, log, or commit a production private key.** If it is exposed, replace the certificate and key.
 
-SSL Chain Merger processes a pasted key only in the current browser tab, but you should still use the official trusted copy of the site.
+SSL Parcel processes a pasted key only in the current browser tab, but you should still use the official trusted copy of the site.
 
 ### CSR
 
@@ -48,27 +48,15 @@ There may be one intermediate or several. They must be placed in chain order, st
 
 A root certificate is the top of the trust chain. Trusted roots are normally already installed in browsers and operating systems.
 
-For this reason, a server usually sends the domain certificate and intermediates, but not the root. SSL Chain Merger keeps the root field optional for compatibility with systems that need it in an exported file.
+For this reason, a server usually sends the domain certificate and intermediates, but not the root. SSL Parcel keeps the root field optional for compatibility with systems that need it in an exported file.
 
 ## What the certificate chain looks like
 
 The usual chain is:
 
-```text
-domain certificate
-→ intermediate certificate
-→ another intermediate, if needed
-→ trusted root certificate
+```illustration
+chain
 ```
-
-The server normally sends only:
-
-```text
-domain certificate
-→ intermediate certificate(s)
-```
-
-The browser already has the trusted root and uses it to check where the chain ends.
 
 ## Common certificate types
 
@@ -114,24 +102,21 @@ The extension alone does not always tell you what is inside a file.
 - **P7B / PKCS#7** — commonly contains certificates and a chain, but no private key.
 - **PFX / P12 / PKCS#12** — a binary, usually password-protected bundle that may contain a certificate, chain, and private key.
 
-SSL Chain Merger currently accepts PEM certificates, a PEM CSR with `CERTIFICATE REQUEST` markers, and an RSA private key with `RSA PRIVATE KEY` markers. Support for more common PEM key and CSR variants is planned. The app does not convert DER, P7B, PFX, or P12 files.
+SSL Parcel accepts PEM certificates with `CERTIFICATE` markers. Private keys can use `RSA PRIVATE KEY`, `PRIVATE KEY` (PKCS#8), `ENCRYPTED PRIVATE KEY`, or `EC PRIVATE KEY`; CSR can use `CERTIFICATE REQUEST` or `NEW CERTIFICATE REQUEST`. Encrypted keys are packaged unchanged. The app does not convert DER, P7B, PFX, or P12 files.
 
 ## What fullchain means
 
 A `fullchain` file combines the domain certificate and its intermediate certificate or certificates in the correct order. Some systems use one combined file; others ask for the domain certificate and chain in separate fields.
 
-In SSL Chain Merger:
+```illustration
+fullchain
+```
 
-- enable merging to create `domain.fullchain.crt`;
-- leave merging disabled to get separate files in a ZIP archive;
-- enter several intermediate PEM blocks in the same intermediate field, in chain order;
-- add the root only if your target system explicitly requires it.
-
-The private key and CSR are never included inside the fullchain certificate file. If provided, they remain separate files in the ZIP archive.
+Enter several intermediate PEM blocks in the same intermediate field, in chain order.
 
 ## What this app checks
 
-SSL Chain Merger checks the basic shape of the entered domain and PEM markers. It preserves the entered components and packages them into files.
+SSL Parcel checks the basic shape of the entered domain and PEM markers. It preserves the entered components and packages them into files.
 
 It does **not** currently prove that:
 

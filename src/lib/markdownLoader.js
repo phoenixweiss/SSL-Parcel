@@ -1,5 +1,6 @@
 import { parseMarkdown } from '@/lib/markdownParser'
 import { DEFAULT_LANGUAGE } from '@/constants'
+import { getIllustrations } from '@/content/illustrations'
 
 const warnInDevelopment = (...args) => {
   if (import.meta.env.DEV) {
@@ -13,7 +14,7 @@ const warnInDevelopment = (...args) => {
  * All filenames are converted to lowercase to avoid case-sensitivity issues.
  * @param {string} fileName - The base name of the markdown file to load
  * @param {string} [language=DEFAULT_LANGUAGE] - The selected interface language
- * @returns {Promise<{html: string, headings: Array<{id: string, text: string, level: number}>}>}
+ * @returns {Promise<{html: string, introHtml: string, bodyHtml: string, headings: Array<{id: string, text: string, level: number}>}>}
  * Returns the parsed Markdown content and its heading structure.
  */
 export const loadMarkdownContent = async (fileName, language = DEFAULT_LANGUAGE) => {
@@ -41,7 +42,7 @@ export const loadMarkdownContent = async (fileName, language = DEFAULT_LANGUAGE)
         const contentType = response.headers.get('Content-Type')
         if (contentType && contentType.includes('text/markdown')) {
           const markdownText = await response.text()
-          return parseMarkdown(markdownText) // Parse and return HTML content
+          return parseMarkdown(markdownText, getIllustrations(currentLanguage))
         } else {
           warnInDevelopment(`Unexpected content-type for ${variant}: ${contentType}`)
           continue // Try the next variant if the content is not markdown
@@ -60,6 +61,8 @@ export const loadMarkdownContent = async (fileName, language = DEFAULT_LANGUAGE)
   // If no file was found, return an error message
   return {
     html: '<p>Error: No content available for this page.</p>',
+    introHtml: '<p>Error: No content available for this page.</p>',
+    bodyHtml: '',
     headings: []
   }
 }

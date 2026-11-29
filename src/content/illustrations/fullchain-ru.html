@@ -1,0 +1,50 @@
+<figure
+  class="sslfig"
+  id="fullchain-illustration"
+  aria-label="Два режима ZIP для одного комплекта example.com"
+>
+  <div class="mode-example">
+    Одно имя архива, разный состав файлов сертификатов<br /><span class="archive-name"
+      >example_com_ssl_chain.zip</span
+    >
+  </div>
+  <div class="compare-grid">
+    <section class="zip-mode">
+      <h4 class="mode-title">Отдельные файлы</h4>
+      <div class="zip-files">
+        <div class="named-file">
+          <span class="filename">example.com.domain.crt</span>
+          <p class="file-role">Сертификат домена</p>
+        </div>
+        <div class="named-file">
+          <span class="filename">example.com.intermediate.crt</span>
+          <p class="file-role">Один или несколько промежуточных</p>
+        </div>
+        <div class="named-file">
+          <span class="filename">example.com.private.key</span>
+          <p class="file-role">Приватный ключ · отдельный файл</p>
+        </div>
+      </div>
+    </section>
+    <section class="zip-mode">
+      <h4 class="mode-title">Fullchain</h4>
+      <div class="zip-files">
+        <div class="named-file combined-file">
+          <span class="filename">example.com.fullchain.crt</span>
+          <div class="combined-stack">
+            <div class="combined-piece">Сертификат домена</div>
+            <div class="join">↓ затем</div>
+            <div class="combined-piece">Промежуточные сертификаты</div>
+          </div>
+        </div>
+        <div class="named-file">
+          <span class="filename">example.com.private.key</span>
+          <p class="file-role">Приватный ключ · отдельный файл</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <figcaption>
+    Корневой обычно не нужен. CSR необязателен и, если добавлен, остаётся отдельным файлом.
+  </figcaption>
+</figure>

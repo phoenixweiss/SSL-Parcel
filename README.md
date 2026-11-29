@@ -1,128 +1,106 @@
-# SSL Chain Merger
+<p align="center">
+  <img src="public/android-chrome-192x192.png" width="96" height="96" alt="SSL Parcel" />
+</p>
 
-**SSL Chain Merger** is a browser-based tool for packaging PEM-encoded certificate components into individual `crt`, `csr`, and `key` files or a downloadable ZIP archive. Paste the required text into the matching fields and download the files for your server configuration.
+# SSL Parcel
 
-[Try online](https://ssl.phoenixweiss.me/)
+Prepare a complete set of certificate and private key files for your server, directly in your browser.
 
----
+Paste your existing PEM text, choose separate certificates or a combined fullchain, and download individual files or one ZIP archive. SSL Parcel packages your files locally; it does not issue certificates or install them on your server.
 
-## Privacy and Validation Limits
+**[Open SSL Parcel](https://ssl.phoenixweiss.me/)** · [Certificate guide](https://ssl.phoenixweiss.me/#/guide) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
 
-The domain name, certificates, CSR, and private key remain in memory in the current browser tab. They are not uploaded, logged, or saved by the application. The app includes no analytics, telemetry, or crash reporting; only the selected language and theme preferences are stored locally.
+![SSL Parcel workspace with component navigation, a PEM editor, and ZIP contents](docs/images/workspace.png)
 
-The current validation checks the expected PEM boundary markers and basic domain-name syntax. It does not parse or cryptographically verify certificates, establish chain trust, or confirm that a private key and CSR match the domain certificate. Review generated files with appropriate certificate tooling before using them in production.
+## Features
 
-## Supported PEM Formats
+- Domain certificates, multiple intermediate certificates, private keys, optional roots, and CSRs.
+- Individual PEM downloads and ZIP archives with separate certificates or a combined fullchain.
+- Component format statuses and a preview of the files in your ZIP.
+- English and Russian interfaces, light and dark themes, and a responsive layout.
+- An illustrated guide to certificate chains, file formats, and fullchain bundles.
+- Browser-only processing with no backend, analytics, or telemetry.
 
-Certificate fields accept `CERTIFICATE` blocks. Private keys accept `RSA PRIVATE KEY`, `PRIVATE KEY` (PKCS#8), `ENCRYPTED PRIVATE KEY`, and `EC PRIVATE KEY`; CSR accepts `CERTIFICATE REQUEST` and `NEW CERTIFICATE REQUEST`. LF and CRLF line endings, surrounding whitespace, and a final newline are accepted. BEGIN and END labels must match; only the intermediate field accepts multiple blocks.
+## How to use
 
-Encrypted keys are packaged unchanged, without decryption or a password prompt. Validation checks the wrappers, not Base64/DER content. Browsers normalize textarea line endings to LF; individual files and separate ZIP entries preserve the resulting form content. Merged fullchain retains the existing contract: trim each certificate field, join them with LF, and append a final LF.
+1. Enter your domain; it is used in downloaded filenames.
+2. Select a component and paste its PEM text. Add the domain certificate and private key for a ZIP bundle.
+3. Add intermediate certificates in chain order. Include a root only when your target system requires it; include a CSR only if you want to keep it in the archive.
+4. Choose separate certificates or a combined fullchain and review the filenames.
+5. Download the ZIP or individual files. Check the certificate, key, and server configuration before installation.
 
-## Certificate Chain Order
+For `example.com`, separate mode can produce `example.com.domain.crt`, `example.com.intermediate.crt`, and `example.com.private.key`. Merged mode combines the certificates into `example.com.fullchain.crt`, keeping the key separate. The archive is named `example_com_ssl_chain.zip`.
 
-The merged fullchain contains the domain certificate first, followed by one or
-more intermediate certificates in the order entered. The intermediate field
-accepts multiple complete PEM certificate blocks. A root certificate remains
-supported for compatibility and is appended when provided, but it is optional
-because most server configurations omit the root from the served chain.
+## Privacy and validation limits
 
-The separate-file ZIP mode keeps the existing filenames. If several
-intermediate certificates are entered, they are stored together in the
-`intermediate.crt` file in the same order.
+The domain and PEM content stay in memory in the current browser tab. The app does not upload, log, or persist them. Reloading or closing the tab clears the input; only language and theme preferences are stored locally. Use a trusted local or official copy of the application when handling a production private key.
 
-## Recommended IDE Setup
+Format statuses check PEM boundary markers and basic domain syntax. They do **not** verify certificate authenticity, expiry, domain coverage, chain trust, or whether a certificate, CSR, and private key match. Use certificate tooling and your server documentation for those checks.
 
-- [VSCode](https://code.visualstudio.com/)
-- [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar).
+## Supported PEM formats
 
-### Prerequisites
+| Component        | Accepted labels                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------ |
+| Certificates     | `CERTIFICATE`                                                                        |
+| Private keys     | `RSA PRIVATE KEY`, `PRIVATE KEY` (PKCS#8), `ENCRYPTED PRIVATE KEY`, `EC PRIVATE KEY` |
+| Signing requests | `CERTIFICATE REQUEST`, `NEW CERTIFICATE REQUEST`                                     |
 
-- [Node.js](https://nodejs.org/) `~> 22.12.0`
-- [Yarn](https://yarnpkg.com/) `~> 1.22.22`
+LF and CRLF, surrounding whitespace, and a final newline are accepted. BEGIN and END labels must match. Only the intermediate field accepts multiple blocks. Encrypted keys are packaged without decryption or a password prompt. DER, P7B, PFX, and P12 conversion is not supported.
 
-### Clone the repo
+Browsers normalize textarea line endings to LF. Individual downloads and separate ZIP entries preserve the resulting field content. Fullchain trims each certificate field, joins the domain certificate, intermediates, and optional root with LF, and adds a final LF. Multiple intermediates retain the order entered. Private keys and CSRs never become part of fullchain.
 
-```sh
-git clone git@github.com:phoenixweiss/SSL-Chain-Merger.git
-cd SSL-Chain-Merger
-```
+## Local development
 
-### Install the dependencies
-
-```sh
-yarn install
-```
-
-### Keep project up-to-date
+Requires Node.js **22.12.x** and Yarn Classic **1.22.22**.
 
 ```sh
-yarn upgrade-interactive
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+git clone git@github.com:phoenixweiss/SSL-Parcel.git
+cd SSL-Parcel
+corepack enable
+corepack prepare yarn@1.22.22 --activate
+yarn install --frozen-lockfile
 yarn dev
 ```
 
-### Compile and Minify for Production
+| Command             | Purpose                                  |
+| ------------------- | ---------------------------------------- |
+| `yarn dev`          | Start Vite with hot reload               |
+| `yarn build`        | Build static assets in `dist/`           |
+| `yarn preview`      | Preview the production build locally     |
+| `yarn lint`         | Check JavaScript and Vue code            |
+| `yarn format:check` | Check formatting without modifying files |
+| `yarn test:unit`    | Run unit tests                           |
+| `yarn test:browser` | Build and run headless browser tests     |
+| `yarn quality`      | Run all release checks                   |
+
+Install Chromium before running browser tests:
 
 ```sh
-yarn build
+yarn playwright install --with-deps --only-shell chromium
 ```
 
-### Preview the Production
+Tests use synthetic PEM data. Never add production keys, certificates, or CSRs to fixtures, logs, or issues.
 
-```sh
-yarn preview
-```
+## Project structure
 
-### Lint with [ESLint](https://eslint.org/)
+- `src/components/` — component editors, downloads, and preferences.
+- `src/stores/global.js` — in-memory domain and PEM input.
+- `src/data/certs.yaml` — component definitions and filenames.
+- `src/lib/` — format validation, file handling, and Markdown rendering.
+- `src/content/illustrations/` — reviewed, localized article illustrations.
+- `public/pages/` and `public/translations/` — synchronized English and Russian content.
+- `tests/` — unit, browser, localization, and release checks.
 
-```sh
-yarn lint
-```
+Built with Vue 3, Pinia, Vite, Pico CSS, Sass, i18next, markdown-it, and JSZip. All application assets are served locally from the site origin.
 
-### Format with [Prettier](https://prettier.io/)
+## Releases
 
-```sh
-yarn format
-```
+Development happens on `dev`; releases are published from `main` using Bumpster and semantic version tags (`vMAJOR.MINOR.PATCH`). `VERSION` and `package.json` must agree, and each release has an entry in [CHANGELOG.md](CHANGELOG.md).
 
-### Publish to [GitHub Pages](https://pages.github.com/)
+GitHub Actions validates the tag, its ancestry on `main`, and the full quality suite before deploying the static artifact to GitHub Pages at **https://ssl.phoenixweiss.me/**. There is no local deploy command. The project was previously called SSL Chain Merger.
 
-GitHub Actions publishes the production build from validated semantic version
-tags (`vMAJOR.MINOR.PATCH`). Local deployment is intentionally unavailable.
+## Contributing
 
-### List project structure using `tree`
+Keep PEM processing entirely client-side and avoid adding dependencies without a clear need. Update both localizations together, use synthetic data for tests, and run `yarn quality` before submitting changes. Do not include sensitive data in bug reports; describe the issue with a synthetic example.
 
-```sh
-tree -I 'node_modules|dist'
-```
-
-## Technologies Used
-
-- **Vue 3** - The core framework for building the user interface.
-- **Pinia** - For state management.
-- **Vite** - For fast development and build process.
-- **sass** - Version 1.93.3 - CSS preprocessor for styling.
-- **@picocss/pico** - Version 2.1.1 - Minimal CSS framework for semantic HTML.
-- **i18next** - Internationalization framework.
-- **jszip** - Library for creating, reading and editing .zip files.
-
-## Future Plans
-
-- Refactoring and updates.
-- Implement offline support with Electron.
-
-## Contribution
-
-Feel free to contribute by submitting issues or pull requests. Any feedback and suggestions are welcome.
-
-## Author
-
-Created and maintained by [Pavel Tkachev (@phoenixweiss)](https://github.com/phoenixweiss).
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Created by [Pavel Tkachev (@phoenixweiss)](https://github.com/phoenixweiss). Licensed under [MIT](LICENSE).

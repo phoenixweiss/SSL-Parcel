@@ -53,6 +53,7 @@ test('loads the certificate guide from its direct route and switches its languag
   const domainCoverageLink = tableOfContents.getByRole('link', { name: 'By domain coverage' })
 
   await expect(tableOfContents).toBeVisible()
+  await certificateTypesLink.click()
   await expect(certificateTypesLink.locator('..')).toHaveClass(/toc_level_2/)
   await expect(domainCoverageLink.locator('..')).toHaveClass(/toc_level_3/)
 
@@ -60,7 +61,7 @@ test('loads the certificate guide from its direct route and switches its languag
   const tocBox = await tocContainer.boundingBox()
   const contentBox = await page.locator('.markdown_content').boundingBox()
 
-  expect(tocBox.x).toBeLessThan(contentBox.x)
+  expect(tocBox.x).toBeGreaterThan(contentBox.x)
   await tocContainer.locator('summary').evaluate((summary) => summary.click())
   await expect(tocContainer).toHaveAttribute('open', '')
 
@@ -84,6 +85,10 @@ test('loads the certificate guide from its direct route and switches its languag
     page.getByRole('heading', { level: 1, name: 'SSL-сертификаты простым языком' })
   ).toBeVisible()
   await expect(page.getByRole('heading', { level: 2, name: 'Что такое fullchain' })).toBeVisible()
+  await page
+    .getByRole('navigation', { name: 'Содержание' })
+    .getByRole('link', { name: 'Какие бывают сертификаты', exact: true })
+    .click()
   await expect(
     page.getByRole('navigation', { name: 'Содержание' }).getByRole('link', {
       name: 'По охвату доменов'

@@ -5,15 +5,15 @@ const openApp = (page, language) => page.goto(`./?lng=${language}#/`)
 test('normalizes regional locales and falls back to English', async ({ page }) => {
   await openApp(page, 'ru-RU')
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru')
-  await expect(page.locator('summary')).toHaveText('Выбран язык: RU')
+  await expect(page.locator('.dropdown > summary')).toHaveText('RU')
 
   await openApp(page, 'en-US')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.locator('summary')).toHaveText('Selected language: EN')
+  await expect(page.locator('.dropdown > summary')).toHaveText('EN')
 
   await openApp(page, 'de-DE')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.locator('summary')).toHaveText('Selected language: EN')
+  await expect(page.locator('.dropdown > summary')).toHaveText('EN')
 })
 
 test('persists the selected theme across reloads', async ({ page }) => {

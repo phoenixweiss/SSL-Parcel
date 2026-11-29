@@ -1,3 +1,4 @@
+import { fillComponent } from './helpers/components.js'
 import { expect, test } from '@playwright/test'
 
 const fakeDomain = 'example.test'
@@ -37,12 +38,12 @@ test('keeps entered PEM data out of requests and persistent browser storage', as
 
   await page.goto('./?lng=en#/')
   await page.locator('#domain_name').fill(fakeDomain)
-  await page.locator('#cert_domain').fill(fakeDomainCertificate)
-  await page.locator('#cert_root').fill(fakeRootCertificate)
-  await page.locator('#private_key').fill(fakePrivateKey)
+  await fillComponent(page, 'cert_domain', fakeDomainCertificate)
+  await fillComponent(page, 'cert_root', fakeRootCertificate)
+  await fillComponent(page, 'private_key', fakePrivateKey)
 
   const downloadPromise = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Download full SSL chain' }).click()
+  await page.getByRole('button', { name: 'Download ZIP' }).click()
   const download = await downloadPromise
 
   expect(download.suggestedFilename()).toBe('example_test_ssl_chain.zip')

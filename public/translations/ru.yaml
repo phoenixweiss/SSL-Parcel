@@ -1,21 +1,52 @@
 ui:
+  close_information: 'Закрыть информацию'
+  component_ready: 'PEM-формат подходит'
+  service_description: 'Подготовка полного комплекта сертификатов и ключей для размещения на сервере'
+  preparing_zip: 'Подготовка ZIP…'
+  next_component: 'Следующий компонент'
+  individual_hint: 'Одиночное скачивание станет доступно после добавления полного PEM-блока.'
+  domain_hint: 'Используется в именах скачиваемых файлов.'
+  component_incomplete: 'Ошибка формата PEM'
+  component_added: 'Добавлено'
+  empty_required: 'Нужно добавить PEM'
+  component_editor: 'Редактор компонента'
+  choose_component: 'Выберите компонент'
+  mobile_jump: 'К составу ZIP ↓'
+  session_note: 'Данные остаются в этой вкладке до её закрытия или перезагрузки.'
+  privacy_details: 'О приватности и проверке PEM'
+  mode_hint: 'Ключ и CSR останутся отдельными файлами.'
+  guide_link: 'Разобраться в сертификатах и цепочках'
+  package_empty: 'Файлов пока нет. Добавьте сертификат домена и ключ.'
+  package_contents: 'Файлы в ZIP'
+  merged_mode: 'Объединённый fullchain'
+  separate_mode: 'Отдельные сертификаты'
+  package_mode: 'Сертификаты в архиве'
+  package_description: 'Все добавленные файлы в одном ZIP-архиве.'
+  package_title: 'Комплект для сервера'
+  optional: 'Необязательно'
+  required: 'Обязательно'
+  additional_description: 'Добавьте корневой сертификат или CSR, если они нужны для вашей конфигурации.'
+  additional_components: 'Корневой сертификат и CSR'
+  components: 'Компоненты сертификата'
+  local_note: 'Обработка локально в браузере'
+  intro_description: 'Добавьте сертификаты и ключ. Скачайте файлы по отдельности или одним ZIP-архивом.'
   language_selector: 'Выбран язык: {{language}}'
   domain_name: Доменное имя
-  domain_name_placeholder: Пожалуйста, введите доменное имя
+  domain_name_placeholder: 'example.com'
   domain_name_invalid: Пожалуйста, введите валидное имя домена.
-  main_header: Объединить цепочку SSL-сертификатов для домена
+  main_header: 'Соберите комплект файлов'
   privacy_notice_title: Конфиденциальные данные остаются в этой вкладке
   privacy_notice_body: Домен и содержимое PEM не отправляются, не записываются в журнал и не сохраняются. Приложение не использует аналитику или телеметрию; локально хранятся только выбранные язык и тема. Оно проверяет формат PEM, но не выполняет криптографическую проверку цепочки сертификатов или соответствия ключа.
   theme_switch_to_light: Переключить на светлую тему
   theme_switch_to_dark: Переключить на тёмную тему
-  cert_item_required: Это поле обязательно для объединения всей цепочки.
-  cert_item_invalid: Введите валидные данные.
+  cert_item_required: 'Обязательно для архива.'
+  cert_item_invalid: 'Проверьте, что маркеры BEGIN и END совпадают и PEM-блок заполнен полностью.'
   cert_item_filename: 'Имя файла:'
-  cert_item_format: Загрузить в формате {{format}}
-  chain_download_button: Скачать полную цепочку SSL
+  cert_item_format: 'Скачать {{format}}'
+  chain_download_button: 'Скачать ZIP'
   download_failed: Не удалось подготовить скачивание. Попробуйте ещё раз. Введённые данные остались в этой вкладке.
   chain_merge_checkbox: Объединить сертификат домена, промежуточные сертификаты и необязательный корневой
-  chain_invalid_list: 'Пожалуйста, правильно заполните следующие поля:'
+  chain_invalid_list: 'Для скачивания ZIP заполните:'
   footer:
     made_with: Сделано при помощи
     made_by: и с ❤️ от
@@ -23,38 +54,29 @@ ui:
     handle: '@phoenixweiss'
     version: Версия {{version}}
 pages:
+  back_to_tool: 'К сборке файлов'
   home: Главная
   about: О проекте
   guide: Ликбез
   on_this_page: Содержание
 certs:
   cert_domain:
-    placeholder: |-
-      -----BEGIN CERTIFICATE-----
-      Введите сертификат домена
-      -----END CERTIFICATE-----
+    help: 'Вставьте PEM сертификата, выпущенного для вашего домена.'
+    placeholder: 'Вставьте PEM сертификата домена'
     title: Сертификат домена
   cert_inter:
-    placeholder: |-
-      -----BEGIN CERTIFICATE-----
-      Введите один или несколько промежуточных сертификатов по порядку цепочки
-      -----END CERTIFICATE-----
-    title: Промежуточный сертификат (один или несколько)
+    help: 'Добавьте один или несколько промежуточных PEM-сертификатов по порядку цепочки.'
+    placeholder: 'Вставьте один или несколько PEM-блоков по порядку цепочки'
+    title: Промежуточные сертификаты
   cert_root:
-    placeholder: |-
-      -----BEGIN CERTIFICATE-----
-      Введите корневой сертификат
-      -----END CERTIFICATE-----
-    title: Корневой сертификат (необязательно)
+    help: 'Добавьте корневой сертификат, если он нужен для вашей конфигурации.'
+    placeholder: 'Вставьте PEM корневого сертификата'
+    title: Корневой сертификат
   csr_code:
-    placeholder: |-
-      -----BEGIN CERTIFICATE REQUEST-----
-      Введите запрос на подпись сертификата
-      -----END CERTIFICATE REQUEST-----
+    help: 'Добавьте запрос на подпись, чтобы скачать его вместе с остальными файлами.'
+    placeholder: 'Вставьте PEM запроса на подпись'
     title: Запрос на подпись сертификата
   private_key:
-    placeholder: |-
-      -----BEGIN RSA PRIVATE KEY-----
-      Введите закрытый ключ
-      -----END RSA PRIVATE KEY-----
+    help: 'Вставьте PEM закрытого ключа. Его содержимое останется в этой вкладке.'
+    placeholder: 'Вставьте PEM закрытого ключа'
     title: Закрытый ключ

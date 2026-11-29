@@ -1,21 +1,52 @@
 ui:
+  close_information: 'Close information'
+  component_ready: 'PEM format accepted'
+  service_description: 'Preparing a complete set of certificates and keys for server deployment'
+  preparing_zip: 'Preparing ZIP…'
+  next_component: 'Next component'
+  individual_hint: 'Individual download becomes available after adding a complete PEM block.'
+  domain_hint: 'Used in the names of your downloaded files.'
+  component_incomplete: 'PEM format error'
+  component_added: 'Added'
+  empty_required: 'Needs a PEM block'
+  component_editor: 'Component editor'
+  choose_component: 'Choose a component'
+  mobile_jump: 'Go to ZIP contents ↓'
+  session_note: 'Your data stays in this tab until you close or reload it.'
+  privacy_details: 'Privacy and PEM checks'
+  mode_hint: 'The key and CSR stay in separate files.'
+  guide_link: 'Understand certificates and chains'
+  package_empty: 'No files yet. Add your domain certificate and key.'
+  package_contents: 'Files in your ZIP'
+  merged_mode: 'Combined fullchain'
+  separate_mode: 'Separate certificates'
+  package_mode: 'Certificates in the ZIP'
+  package_description: 'All added files in one ZIP archive.'
+  package_title: 'Server file bundle'
+  optional: 'Optional'
+  required: 'Required'
+  additional_description: 'Include a root certificate or CSR if your configuration needs them.'
+  additional_components: 'Root certificate and CSR'
+  components: 'Certificate components'
+  local_note: 'Processed locally in your browser'
+  intro_description: 'Add your certificates and key. Download files individually or together as a ZIP archive.'
   language_selector: 'Selected language: {{language}}'
   domain_name: 'Domain Name'
-  domain_name_placeholder: Please enter domain name
+  domain_name_placeholder: 'example.com'
   domain_name_invalid: Please enter valid domain name.
-  main_header: Merge SSL certificate chain for domain
+  main_header: 'Assemble your file bundle'
   privacy_notice_title: Private data stays in this tab
   privacy_notice_body: Your domain and PEM content are not uploaded, logged, or saved. The app uses no analytics or telemetry; only your language and theme preferences are stored locally. It checks PEM formatting, but does not cryptographically verify the certificate chain or key match.
   theme_switch_to_light: Switch to light theme
   theme_switch_to_dark: Switch to dark theme
-  cert_item_required: This field is required to merge complete chain.
-  cert_item_invalid: Please enter valid data.
+  cert_item_required: 'Required for the archive.'
+  cert_item_invalid: 'Check that the PEM BEGIN and END markers match and the block is complete.'
   cert_item_filename: 'Filename:'
-  cert_item_format: Download in {{format}} format
-  chain_download_button: Download full SSL chain
+  cert_item_format: 'Download {{format}}'
+  chain_download_button: 'Download ZIP'
   download_failed: Could not prepare the download. Please try again. Your input is still available in this tab.
   chain_merge_checkbox: Merge the domain certificate, intermediates, and optional root
-  chain_invalid_list: 'Please fill in the following fields correctly:'
+  chain_invalid_list: 'To download the ZIP, complete:'
   footer:
     made_with: Made with
     made_by: and ❤️ by
@@ -23,38 +54,29 @@ ui:
     handle: '@phoenixweiss'
     version: Version {{version}}
 pages:
+  back_to_tool: 'Back to file assembly'
   home: Home
   about: About
   guide: Guide
   on_this_page: Contents
 certs:
   cert_domain:
+    help: 'Paste the PEM certificate issued for your domain.'
     title: Domain certificate
-    placeholder: |-
-      -----BEGIN CERTIFICATE-----
-      Enter domain certificate
-      -----END CERTIFICATE-----
+    placeholder: 'Paste the domain certificate PEM'
   cert_inter:
-    title: Intermediate certificate(s)
-    placeholder: |-
-      -----BEGIN CERTIFICATE-----
-      Enter one or more intermediate certificates in chain order
-      -----END CERTIFICATE-----
+    help: 'Paste one or more intermediate PEM certificates in chain order.'
+    title: Intermediate certificates
+    placeholder: 'Paste one or more PEM blocks in chain order'
   cert_root:
-    title: Root certificate (optional)
-    placeholder: |-
-      -----BEGIN CERTIFICATE-----
-      Enter root certificate
-      -----END CERTIFICATE-----
+    help: 'Add the root certificate if your server configuration requires it.'
+    title: Root certificate
+    placeholder: 'Paste the root certificate PEM'
   private_key:
+    help: 'Paste the private key PEM. Its contents stay in this browser tab.'
     title: Private key
-    placeholder: |-
-      -----BEGIN RSA PRIVATE KEY-----
-      Enter private key
-      -----END RSA PRIVATE KEY-----
+    placeholder: 'Paste the private key PEM'
   csr_code:
+    help: 'Add the certificate signing request to include it in your downloads.'
     title: Certificate signing request
-    placeholder: |-
-      -----BEGIN CERTIFICATE REQUEST-----
-      Enter certificate signing request
-      -----END CERTIFICATE REQUEST-----
+    placeholder: 'Paste the certificate request PEM'

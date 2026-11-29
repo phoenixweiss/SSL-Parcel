@@ -1,59 +1,30 @@
 <script setup>
 import { APP_NAME } from '@/constants'
 import { useBaseUrl } from '@/helpers/useBaseUrl'
+import parcel from '@/assets/brand/parcel.png'
 
 const baseUrl = useBaseUrl()
 </script>
 
 <template>
-  <header>
-    <nav class="header_navigation">
-      <ul>
-        <li>
-          <a class="logo" :aria-label="APP_NAME" :href="baseUrl">{{ APP_NAME }}</a>
-        </li>
-      </ul>
-      <ul>
-        <li>
-          <LanguageSelector />
-        </li>
-      </ul>
-      <ul>
-        <li>
-          <RouterLink to="/">{{ $t('pages.home') }}</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/about">{{ $t('pages.about') }}</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/guide">{{ $t('pages.guide') }}</RouterLink>
-        </li>
-        <li>
-          <ThemeSwitch />
-        </li>
-      </ul>
+  <header class="site_header">
+    <nav class="container header_navigation">
+      <div class="brand_block">
+        <a class="logo" :aria-label="APP_NAME" :href="baseUrl">
+          <img :src="parcel" alt="" width="52" height="52" />
+          <span>{{ APP_NAME }}</span>
+        </a>
+        <p class="service_description">{{ $t('ui.service_description') }}</p>
+      </div>
+      <div class="header_links">
+        <RouterLink to="/">{{ $t('pages.home') }}</RouterLink>
+        <RouterLink to="/guide">{{ $t('pages.guide') }}</RouterLink>
+        <RouterLink to="/about">{{ $t('pages.about') }}</RouterLink>
+      </div>
+      <div class="header_controls">
+        <LanguageSelector />
+        <ThemeSwitch />
+      </div>
     </nav>
   </header>
 </template>
-
-<style lang="scss">
-a.logo {
-  text-decoration: none;
-  font-size: xx-large;
-  font-weight: bolder;
-
-  @media (max-width: 640px) {
-    font-size: x-large;
-    text-align: center;
-  }
-}
-
-.header_navigation {
-  flex-direction: row;
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-    align-items: center;
-  }
-}
-</style>

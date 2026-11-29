@@ -1,3 +1,4 @@
+import { fillComponent } from './helpers/components.js'
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import JSZip from 'jszip'
@@ -69,22 +70,27 @@ for (const viewport of [
     const certificate = pem('CERTIFICATE')
     const key = pem('PRIVATE KEY')
     await page.locator('#domain_name').fill('example.test')
-    await page.locator('#cert_domain').fill(certificate)
-    await page.locator('#cert_inter').fill(certificate)
-    await page.locator('#private_key').fill(key)
+    await fillComponent(page, 'cert_domain', certificate)
+    await fillComponent(page, 'cert_inter', certificate)
+    await fillComponent(page, 'private_key', key)
     const keyDownload = page.waitForEvent('download')
     await page
       .locator('.cert_item')
       .filter({ has: page.locator('#private_key') })
-      .getByRole('button')
+      .getByRole('button', { name: 'Download KEY', exact: true })
       .click()
     const downloadedKey = await keyDownload
     expect(downloadedKey.suggestedFilename()).toBe('example.test.private.key')
     expect(await readFile(await downloadedKey.path())).toEqual(Buffer.from(key))
     for (const merged of [false, true]) {
-      await page.getByRole('checkbox').setChecked(merged)
+      await page
+        .getByRole('radio', {
+          name: merged ? 'Combined fullchain' : 'Separate certificates',
+          exact: true
+        })
+        .check()
       const zipDownload = page.waitForEvent('download')
-      await page.getByRole('button', { name: 'Download full SSL chain' }).click()
+      await page.getByRole('button', { name: 'Download ZIP' }).click()
       const downloadedZip = await zipDownload
       expect(downloadedZip.suggestedFilename()).toBe('example_test_ssl_chain.zip')
       const zip = await JSZip.loadAsync(await readFile(await downloadedZip.path()))

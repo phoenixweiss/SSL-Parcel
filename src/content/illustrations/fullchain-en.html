@@ -1,0 +1,50 @@
+<figure
+  class="sslfig"
+  id="fullchain-illustration"
+  aria-label="Two ZIP modes for the same example.com certificate set"
+>
+  <div class="mode-example">
+    Same archive name, different certificate files<br /><span class="archive-name"
+      >example_com_ssl_chain.zip</span
+    >
+  </div>
+  <div class="compare-grid">
+    <section class="zip-mode">
+      <h4 class="mode-title">Separate files</h4>
+      <div class="zip-files">
+        <div class="named-file">
+          <span class="filename">example.com.domain.crt</span>
+          <p class="file-role">Domain certificate</p>
+        </div>
+        <div class="named-file">
+          <span class="filename">example.com.intermediate.crt</span>
+          <p class="file-role">One or more intermediates</p>
+        </div>
+        <div class="named-file">
+          <span class="filename">example.com.private.key</span>
+          <p class="file-role">Private key · separate file</p>
+        </div>
+      </div>
+    </section>
+    <section class="zip-mode">
+      <h4 class="mode-title">Fullchain</h4>
+      <div class="zip-files">
+        <div class="named-file combined-file">
+          <span class="filename">example.com.fullchain.crt</span>
+          <div class="combined-stack">
+            <div class="combined-piece">Domain certificate</div>
+            <div class="join">↓ followed by</div>
+            <div class="combined-piece">Intermediate certificate(s)</div>
+          </div>
+        </div>
+        <div class="named-file">
+          <span class="filename">example.com.private.key</span>
+          <p class="file-role">Private key · separate file</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <figcaption>
+    The root is normally unnecessary. CSR is optional and stays in its own file if added.
+  </figcaption>
+</figure>

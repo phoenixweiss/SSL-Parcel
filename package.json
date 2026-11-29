@@ -1,9 +1,9 @@
 {
-  "name": "ssl-chain-merger",
+  "name": "ssl-parcel",
   "version": "0.0.8",
-  "description": "SSL Chain Merger is an online service that allows you to quickly and easily convert the text parts of the SSL-certificates into the files of the crt, csr and key formats.",
+  "description": "Prepare certificate and private key files or ZIP bundles locally in your browser.",
   "private": false,
-  "repository": "git@github.com:phoenixweiss/SSL-Chain-Merger.git",
+  "repository": "git@github.com:phoenixweiss/SSL-Parcel.git",
   "author": "phoenixweiss <phoenixweiss@ya.ru>",
   "license": "MIT",
   "type": "module",
@@ -48,5 +48,9 @@
     "sass": "1.93.3",
     "vite": "^5.1.5",
     "vite-svg-loader": "^5.1.0"
+  },
+  "homepage": "https://ssl.phoenixweiss.me/",
+  "bugs": {
+    "url": "https://github.com/phoenixweiss/SSL-Parcel/issues"
   }
 }

@@ -1,0 +1,87 @@
+<figure
+  class="sslfig"
+  id="chain-illustration"
+  aria-label="Сертификат сайта, промежуточные сертификаты, доверенный корневой. Сервер передаёт первые две части, корневой хранится у браузера."
+>
+  <div class="chain-grid">
+    <section class="scope">
+      <h4 class="scope-label">Передаёт сервер</h4>
+      <div class="server-certs">
+        <div class="cert-node">
+          <svg class="cert-icon" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+            <path
+              d="M6 2h27l9 9v41H6z"
+              fill="var(--fig-paper)"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path d="M33 2v9h9M13 17h18M13 23h13" stroke="currentColor" stroke-width="1.5" />
+            <circle class="seal" cx="31" cy="37" r="7" stroke-width="1" />
+            <path d="m28 34 3-1 3 1v3q0 2-3 4-3-2-3-4z" stroke="#946720" stroke-width="1" />
+          </svg>
+          <div class="cert-name">Сертификат сайта</div>
+          <p class="cert-detail">Выдан для вашего домена</p>
+        </div>
+        <div class="arrow">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path
+              d="M4 14h18m-6-6 6 6-6 6"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <div class="cert-node">
+          <svg class="cert-icon" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+            <path
+              d="M6 2h27l9 9v41H6z"
+              fill="var(--fig-paper)"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path d="M33 2v9h9M13 17h18M13 23h13" stroke="currentColor" stroke-width="1.5" />
+            <circle class="seal" cx="31" cy="37" r="7" stroke-width="1" />
+            <path d="m28 34 3-1 3 1v3q0 2-3 4-3-2-3-4z" stroke="#946720" stroke-width="1" />
+          </svg>
+          <div class="cert-name">Промежуточный сертификат</div>
+          <p class="cert-detail">Один или несколько</p>
+        </div>
+      </div>
+    </section>
+    <div class="bridge arrow">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path
+          d="M4 14h18m-6-6 6 6-6 6"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <section class="scope root-scope">
+      <h4 class="scope-label">Уже есть у браузера</h4>
+      <div class="cert-node">
+        <svg class="cert-icon" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+          <path
+            d="M6 2h27l9 9v41H6z"
+            fill="var(--fig-paper)"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path d="M33 2v9h9M13 17h18M13 23h13" stroke="currentColor" stroke-width="1.5" />
+          <circle class="seal" cx="31" cy="37" r="7" stroke-width="1" />
+          <path d="m28 34 3-1 3 1v3q0 2-3 4-3-2-3-4z" stroke="#946720" stroke-width="1" />
+        </svg>
+        <div class="cert-name">Доверенный корневой</div>
+        <p class="cert-detail">В хранилище доверия</p>
+      </div>
+    </section>
+  </div>
+  <figcaption class="chain-caption">
+    <p>Каждая стрелка ведёт от сертификата к сертификату его издателя.</p>
+    <p>Корневой обычно уже есть в хранилище доверия браузера; сервер его не передаёт.</p>
+  </figcaption>
+</figure>

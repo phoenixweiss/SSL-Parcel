@@ -1,6 +1,27 @@
 # Changelog
 
-All notable changes to SSL Chain Merger are documented in this file.
+All notable changes to SSL Parcel (formerly SSL Chain Merger) are documented in this file.
+
+## 1.0.0 - 2026-11-30
+
+### Changed
+
+- Introduce SSL Parcel with a new parcel identity, application icons, and updated site metadata. The service remains at `https://ssl.phoenixweiss.me/`.
+- Replace the long form with component navigation, one focused PEM editor, and a ZIP panel showing filenames and separate/fullchain modes.
+- Show required, optional, accepted-format, and invalid-format states in component navigation, with text and symbols alongside color.
+- Improve typography, controls, focus states, mobile navigation, and light/dark themes.
+- Redesign the About and Guide pages with readable article widths, an adaptive table of contents, and localized illustrations of file packaging, certificate chains, and ZIP modes.
+- Place privacy and validation information next to the local-processing link, and close the language menu after a selection.
+- Rename the source repository to `SSL-Parcel` and refresh the README and project metadata.
+
+### Preserved
+
+- PEM data stays in memory in the current browser tab, without uploads, analytics, or persistent storage.
+- Existing individual filenames, ZIP formats, supported PEM wrappers, and fullchain ordering remain unchanged. Format checks do not perform cryptographic verification.
+
+### Tests
+
+- Cover component statuses, responsive layouts, privacy information, localized illustrations, article navigation, and safe Markdown rendering alongside download and privacy regression tests.
 
 ## 0.0.8 - 2026-11-16
 

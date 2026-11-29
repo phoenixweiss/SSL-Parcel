@@ -3,7 +3,7 @@ const appVersion = import.meta.env.VITE_APP_VERSION
 </script>
 
 <template>
-  <footer>
+  <footer class="container site_footer">
     <small>
       &copy; {{ new Date().getFullYear() }} {{ $t('ui.footer.made_with') }}
       <a href="https://vuejs.org/" target="_blank">Vue</a>,

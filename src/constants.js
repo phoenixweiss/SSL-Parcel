@@ -1,4 +1,4 @@
-export const APP_NAME = '🛡️ SSL Certificate Merger'
+export const APP_NAME = 'SSL Parcel'
 export const SUPPORTED_LANGUAGES = ['en', 'ru']
 export const DEFAULT_LANGUAGE = 'en'
 
