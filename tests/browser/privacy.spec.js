@@ -28,7 +28,8 @@ const sensitiveValues = [
 
 test('keeps entered PEM data out of requests and persistent browser storage', async ({
   context,
-  page
+  page,
+  baseURL
 }) => {
   const requests = []
 
@@ -49,7 +50,7 @@ test('keeps entered PEM data out of requests and persistent browser storage', as
   expect(download.suggestedFilename()).toBe('example_test_ssl_chain.zip')
 
   for (const request of requests) {
-    expect(new URL(request.url).origin).toBe('http://127.0.0.1:4173')
+    expect(new URL(request.url).origin).toBe(new URL(baseURL).origin)
 
     for (const sensitiveValue of sensitiveValues) {
       expect(request.url).not.toContain(sensitiveValue)

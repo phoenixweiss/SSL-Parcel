@@ -39,7 +39,9 @@ for (const route of ['about', 'guide']) {
         await expect(toc.locator('a')).not.toContainText(['Sent by the server', 'Передаёт сервер'])
         if (route === 'about') {
           const image = page.locator('#packing-illustration img')
-          expect(await image.evaluate((e) => e.complete && e.naturalWidth > 0)).toBe(true)
+          await expect
+            .poll(() => image.evaluate((e) => e.complete && e.naturalWidth > 0))
+            .toBe(true)
           await expect(image).not.toHaveAttribute('src', /^data:/)
           await expect(page.locator('#packing-illustration')).toContainText('intermediate.crt')
         } else {
