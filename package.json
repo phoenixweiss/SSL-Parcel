@@ -1,6 +1,6 @@
 {
   "name": "ssl-parcel",
-  "version": "0.0.8",
+  "version": "1.0.0",
   "description": "Prepare certificate and private key files or ZIP bundles locally in your browser.",
   "private": false,
   "repository": "git@github.com:phoenixweiss/SSL-Parcel.git",
