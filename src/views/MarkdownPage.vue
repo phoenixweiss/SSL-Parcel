@@ -411,11 +411,11 @@ onBeforeUnmount(() => {
     align-items: center;
     min-height: 44px;
     margin: 0;
-    padding: 10px 12px;
+    padding: 9px 11px;
     font-size: 16px;
     line-height: 1.5;
-    border-left: 3px solid transparent;
-    border-radius: 0 6px 6px 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
     color: var(--parcel-muted);
     text-decoration: none;
     overflow-wrap: anywhere;
@@ -427,17 +427,21 @@ onBeforeUnmount(() => {
   }
   a[aria-current='location'],
   .toc_current_chapter > a {
-    border-left-color: var(--pico-primary);
+    border-color: transparent;
     background: var(--parcel-active);
     color: var(--pico-primary);
     font-weight: 650;
   }
+  a[aria-current='location'] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
   .toc_level_3 > a {
-    padding-left: 26px;
+    padding-left: 25px;
     font-size: 14px;
   }
   .toc_level_4 > a {
-    padding-left: 40px;
+    padding-left: 39px;
     font-size: 14px;
   }
 }

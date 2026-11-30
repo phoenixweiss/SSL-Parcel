@@ -2,6 +2,15 @@
 
 All notable changes to SSL Parcel (formerly SSL Chain Merger) are documented in this file.
 
+## 1.0.2 - 2026-12-01
+
+### Changed
+
+- Simplify component navigation by removing the enclosing card, repeated row borders, and colored inset stripes. Highlight the selected component with a subtle brand-colored background and outline.
+- Refine the green, orange, red, and neutral status palette in both themes, with separate colors for readable text, icon backgrounds, and symbols.
+- Mark the current article section with a rounded background and underline instead of a left-hand stripe.
+- Preserve status labels, component selection, keyboard focus, mobile ZIP navigation, and existing PEM and ZIP processing.
+
 ## 1.0.1 - 2026-12-01
 
 ### Fixed
