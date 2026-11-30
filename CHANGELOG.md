@@ -2,6 +2,17 @@
 
 All notable changes to SSL Parcel (formerly SSL Chain Merger) are documented in this file.
 
+## 1.0.1 - 2026-12-01
+
+### Fixed
+
+- Place the mobile ZIP shortcut in its own row before the form so it cannot cover inputs or footer links. Hide it when the ZIP panel is visible or has already been passed.
+- Remove the extra mobile footer spacing previously used for the floating shortcut.
+
+### Tests
+
+- Cover ZIP navigation, keyboard focus, and unobstructed footer links at 320–430 px in English and Russian, both themes, and empty and populated forms.
+
 ## 1.0.0 - 2026-11-30
 
 ### Changed

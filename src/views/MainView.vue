@@ -7,7 +7,9 @@ const componentIds = ['cert_domain', 'cert_inter', 'private_key', 'cert_root', '
 const activeId = ref('cert_domain')
 const parcelPanel = ref(null)
 const canStick = ref(true)
+const isParcelAhead = ref(true)
 let panelObserver
+let parcelVisibilityObserver
 
 function updateSticky() {
   canStick.value = parcelPanel.value?.offsetHeight <= window.innerHeight - 48
@@ -16,10 +18,16 @@ function updateSticky() {
 onMounted(() => {
   panelObserver = new ResizeObserver(updateSticky)
   panelObserver.observe(parcelPanel.value)
+  parcelVisibilityObserver = new IntersectionObserver(([entry]) => {
+    // Keep the shortcut only while its destination is below the viewport.
+    isParcelAhead.value = entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? innerHeight)
+  })
+  parcelVisibilityObserver.observe(parcelPanel.value)
   window.addEventListener('resize', updateSticky)
 })
 onUnmounted(() => {
   panelObserver?.disconnect()
+  parcelVisibilityObserver?.disconnect()
   window.removeEventListener('resize', updateSticky)
 })
 
@@ -66,6 +74,9 @@ function focusParcel() {
         <p>{{ $t('ui.intro_description') }}</p>
       </div>
     </div>
+    <button v-show="isParcelAhead" type="button" class="mobile_jump" @click="focusParcel">
+      {{ $t('ui.mobile_jump') }}
+    </button>
     <div class="workspace_grid">
       <section class="component_navigation" :aria-label="$t('ui.components')">
         <h2>{{ $t('ui.choose_component') }}</h2>
@@ -157,6 +168,5 @@ function focusParcel() {
         <DownloadFullChain />
       </aside>
     </div>
-    <a class="mobile_jump" href="#/" @click.prevent="focusParcel">{{ $t('ui.mobile_jump') }}</a>
   </main>
 </template>

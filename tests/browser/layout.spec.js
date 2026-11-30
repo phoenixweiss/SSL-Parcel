@@ -41,6 +41,8 @@ for (const width of [390, 1440]) {
         expect(parcel.y).toBeGreaterThanOrEqual(23)
         expect(parcel.y).toBeLessThanOrEqual(25)
       } else {
+        await page.evaluate(() => window.scrollTo(0, 0))
+        await expect(page.locator('.mobile_jump')).toBeVisible()
         await page.locator('.mobile_jump').click()
         await expect(page.locator('.package_column')).toBeFocused()
         await expect(page.locator('.chain_download')).toBeInViewport()

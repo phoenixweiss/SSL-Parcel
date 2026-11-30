@@ -599,9 +599,6 @@ select:focus-visible {
   .container {
     width: calc(100% - 32px);
   }
-  #app > footer.site_footer {
-    padding-bottom: 96px;
-  }
   .site_header .header_navigation {
     flex-wrap: wrap;
     gap: 12px;
@@ -672,22 +669,18 @@ select:focus-visible {
     position: static;
   }
   .mobile_jump {
-    position: fixed;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
-    z-index: 10;
-    box-shadow: 0 4px 20px #15203b20;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 48px;
     padding: 10px 16px;
-    margin-top: 20px;
+    width: 100%;
+    margin: 0 0 16px;
     border: 1px solid var(--parcel-control);
     border-radius: 8px;
     font-size: 16px;
     background: var(--parcel-surface);
+    color: var(--pico-primary);
   }
 }
 @media (max-width: 380px) {
