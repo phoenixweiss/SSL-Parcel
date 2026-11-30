@@ -9,6 +9,9 @@ for (const width of [390, 1440]) {
     for (const language of ['en', 'ru']) {
       await page.goto(`./?lng=${language}#/`)
       await expect(page.locator('#domain_name')).toBeVisible()
+      await expect(page.locator('.header_links a').first()).toHaveText(
+        language === 'ru' ? 'Главная' : 'Home'
+      )
       await expect(page.locator('main img')).toHaveCount(0)
       await expect(page.locator('.logo img')).toHaveCount(1)
       const logo = await page.locator('.logo').boundingBox()
